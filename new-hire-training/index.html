@@ -106,6 +106,11 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px}
 </main>
 
 <style>
+.idbar{background:var(--deep);color:#fff;font-size:14px}
+.idbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-block:10px}
+.idl{font-weight:700}.idbar code{background:#fff;color:#272a4d;font:700 16px/1.4 ui-monospace,Consolas,monospace;padding:4px 12px;border-radius:8px;letter-spacing:.04em}
+.idcp{border:0;border-radius:999px;background:var(--gold);color:#3d2a00;font-weight:700;padding:6px 16px;min-height:36px;cursor:pointer}
+.idn{font-size:13px;opacity:.85}
 .sec{font-size:24px;margin:44px 0 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.sec small{font:700 14px Outfit,"Zen Kaku Gothic New";color:var(--mute)}
 .mission{margin-top:28px;background:linear-gradient(135deg,var(--deep),light-dark(#3b3f72,#1a1f48));color:#fff;border-radius:26px;padding:20px 22px}
 .mhd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}.mhd h2{font-size:21px;margin:0;color:#fff}.mhd span{font-size:13px;opacity:.85}
@@ -1705,6 +1710,10 @@ function viewHome() {
   const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); const k = dstr(d); return {k, d, v: me.days[k] || 0}; });
   const maxD = Math.max(30, ...days.map(x => x.v));
   app.innerHTML = `
+  ${S.mode === 'local' || S.mode === 'gas' ? `<div class="idbar"><div class="wrap">
+    <span class="idl">${esc(me.name)}さんの受講者ID</span><code id="myid">${esc(me.id)}</code>
+    <button type="button" class="idcp" id="cpid">コピー</button>
+    <span class="idn">別のパソコンやスマホで続きから学習するときに入力します。メモしておきましょう。</span></div></div>` : ''}
   ${S.denied ? `<div class="warn wrap">進捗が講師に共有できていません。講師に「書き込みできる権限」でこのページを共有してもらってください。</div>` : ''}
   <section class="hero home">
     <div class="wrap hero-in">
@@ -1765,10 +1774,15 @@ function viewHome() {
     </a>
   </section>
   <footer class="wrap foot">
-    ${S.mode !== 'claude' ? `<span>受講者ID：<code>${esc(me.id)}</code>（別の端末で続けるときに使います）</span>` : '<span></span>'}
+    <span></span>
     <button class="linkbtn" id="logout">この端末からログアウト</button>
   </footer>`;
   $('#logout').onclick = () => { LS.del('et27_me'); me = null; route(); };
+  const cp = $('#cpid');
+  if (cp) cp.onclick = async () => {
+    try { await navigator.clipboard.writeText(me.id); toast('受講者IDをコピーしました'); }
+    catch (e) { toast('コピーできませんでした。IDを書き留めておいてください'); }
+  };
   checkRewards();
 }
 function spark(vals, goal) {
@@ -2504,7 +2518,7 @@ function renderDetail(l, catAvg) {
   const ty = r.typing;
   $('#detail').innerHTML = `
   <div class="tcard wide detail">
-    <div class="dh"><div><p class="hi">個別の詳細</p><h2>${esc(r.name)}</h2></div>
+    <div class="dh"><div><p class="hi">個別の詳細</p><h2>${esc(r.name)}</h2><p class="muted">受講者ID：<code>${esc(r.id)}</code></p></div>
       <div class="kpis small">
         <div><span>進捗</span><b class="num">${l.prog}</b><small>%</small></div>
         <div><span>修了</span><b class="num">${l.passedN}</b><small>/ ${MODS.length}分野</small></div>
