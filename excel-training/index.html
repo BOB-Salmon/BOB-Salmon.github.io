@@ -60,6 +60,10 @@ p{margin:0 0 12px}
 .herobg{background:linear-gradient(180deg,var(--prisoft),var(--bg));border-bottom:1px solid var(--line)}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,60px) 0}
 .hero .lead{font-size:17px;color:var(--ink)}
+.dlbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.btn.dl{min-height:56px;padding:12px 26px;font-size:17px;border-radius:12px;box-shadow:0 4px 14px rgba(37,99,235,.25)}
+.btn.dl:hover{filter:brightness(1.08)}
+.dlbox .sub{font-size:13px;line-height:1.6}
 .progcard{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 18px;margin-top:20px}
 .progcard .pbar{flex:1 1 220px;height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
 .progcard .pbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
@@ -435,7 +439,8 @@ const IC={
  folder:'<path d="M3 6h6l2 2h10v11H3z"/>',
  book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>',
  back:'<path d="M15 18l-6-6 6-6"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ dl:'<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>'};
 const ic=(n,s)=>`<svg class="ico" ${s?`style="width:${s}px;height:${s}px"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const SC=n=>'var(--s'+n+')';
 const tk=m=>{const t=st(m.id);return`<a class="ticket" style="--sc:${SC(m.stage)}" href="#${m.id}">
@@ -451,6 +456,7 @@ function home(){
   <div>
    <h1><span class="ph">依頼を読み、</span><span class="ph">手元のExcelで解き、</span><span class="ph">報告する。</span></h1>
    <p class="lead">現場から届く作業依頼を、${N}のミッションで体験します。依頼の読み解きと答え合わせはこのアプリで、作業は<span class="mk">手元のExcel</span>で。結果を貼り付けると、その場で判定し、間違えたときは「どこでつまずいたか」を返します。</p>
+   <div class="dlbox"><a class="btn dl" href="data/training-data.zip" download>${ic('dl',22)} 研修用データをダウンロード</a><span class="sub">はじめにダウンロード（ZIP・約30MB）。<br>展開した3つのxlsxをExcelで開いて使います。</span></div>
    ${CFG.sheetUrl?`<div class="field" style="max-width:420px;margin:14px 0 0"><label for="nm">お名前（講師への進捗送信に使います）</label><input type="text" id="nm" data-a="name" value="${esc(S.name||'')}" autocomplete="name" placeholder="例：山田 花子"></div>`:''}
    <div class="card progcard"><span class="cnt"><span class="num">${done}</span> / ${N} 解決</span><span class="pbar" role="img" aria-label="${N}ミッション中${done}解決"><i style="width:${Math.round(done/N*100)}%"></i></span><button class="btn g" data-a="copyprog">進捗をコピー</button></div>
   </div>
@@ -464,7 +470,7 @@ function home(){
  </section></div>
  <div class="infos">
   <div class="card"><span class="ic">${ic('cal',20)}</span><div><b>基準日</b><strong>2025年7月1日</strong>。依頼の「本日」「現在」はこの日です。</div></div>
-  <div class="card"><span class="ic">${ic('folder',20)}</span><div><b>使うファイル</b>一覧データ.xlsx・請求データ.xlsx・マスタデータ.xlsx<br><a class="btn g" style="min-height:36px;padding:6px 14px;margin-top:8px;font-size:13px" href="data/training-data.zip" download>ZIPをダウンロード（約30MB）</a></div></div>
+  <div class="card"><span class="ic">${ic('folder',20)}</span><div><b>使うファイル</b>一覧データ.xlsx・請求データ.xlsx・マスタデータ.xlsx（<a href="data/training-data.zip" download>ダウンロード</a>）</div></div>
   <div class="card"><span class="ic">${ic('book',20)}</span><div><b>前提</b>現行テキスト第0〜5章の操作。<a href="#tools">道具箱</a>で確認できます。</div></div>
  </div>
  <div class="sec-h"><h2>ミッション</h2><span class="sub small">ステージ1から順に進めましょう。カードを押すと始まります。</span></div>
